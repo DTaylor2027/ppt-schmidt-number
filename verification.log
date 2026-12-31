@@ -1,0 +1,297 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking PF7/Check.lean
+Checking PF7/Certificates.lean
+'PF7.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Boxes.lean
+Checking PF7/Sound.lean
+Checking PF7/Algebra.lean
+Checking PF7/Finite.lean
+'PF7.finite_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Large.lean
+Checking PF7/Scalar.lean
+'PF7.big_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.scalar_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Paper.lean
+'PF7.Paper.no_scalar_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Moments.lean
+'PF7.Paper.no_moment_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Costs.lean
+Checking PF7/Spectrum.lean
+Checking PF7/Reduction.lean
+'PF7.Paper.no_reduced_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Controls.lean
+Checking PF7/Traces.lean
+Checking PF7/Sandwich.lean
+Checking PF7/PairCount.lean
+Checking PF7/Compression.lean
+Checking PF7/Index.lean
+Checking PF7/Phase.lean
+Checking PF7/Fourier.lean
+Checking PF7/Frobenius.lean
+Checking PF7/Average.lean
+Checking PF7/Frame.lean
+Checking PF7/Diagonal.lean
+Checking PF7/Root.lean
+Checking PF7/SwapBounds.lean
+Checking PF7/Identity.lean
+Checking PF7/Bridge.lean
+Checking PF7/Angle.lean
+Checking PF7/Uniform.lean
+Checking PF7/Polarization.lean
+Checking PF7/Weights.lean
+Checking PF7/Pencil.lean
+Checking PF7/Columns.lean
+Checking PF7/Lemma4.lean
+Checking PF7/Witness.lean
+Checking PF7/Leading.lean
+Checking PF7/Residual.lean
+Checking PF7/Orthogonal.lean
+PF7.Phase.G_bound {d : ℕ} {β : Fin d → ℂ} (hb : PF7.Inertia.clearAxis β) :
+  0 ≤ PF7.Phase.G β ∧
+    PF7.Phase.G β ≤ (↑d + PF7.Paper.imbalance (PF7.Inertia.axis β)) / 2 * ∑ i, PF7.Phase.individual (β i)
+'PF7.Phase.G_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Envelope.lean
+Checking PF7/MeanSquare.lean
+Checking PF7/WeightedG.lean
+Checking PF7/Lemma5.lean
+'PF7.Phase.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Harmonics.lean
+Checking PF7/Projection.lean
+Checking PF7/PowerTail.lean
+Checking PF7/CoeffBounds.lean
+Checking PF7/ResidualNorm.lean
+Checking PF7/Lemma6.lean
+'PF7.Phase.lemma6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Phase.column_envelopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Denominator.lean
+Checking PF7/AngleAverage.lean
+Checking PF7/Bessel.lean
+Checking PF7/TaylorDet.lean
+Checking PF7/CircleBound.lean
+Checking PF7/Joint.lean
+Checking PF7/WeightedDet.lean
+Checking PF7/Rotation.lean
+Checking PF7/SpectralDet.lean
+Checking PF7/CapMatrix.lean
+Checking PF7/Cap.lean
+Checking PF7/AvCap.lean
+Checking PF7/Lemma7.lean
+'PF7.Det.lemma7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/TailColumns.lean
+'PF7.Bounds.lemma7_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/PolarTail.lean
+Checking PF7/Averages.lean
+Checking PF7/Center.lean
+Checking PF7/LowerT.lean
+Checking PF7/RotTrace.lean
+Checking PF7/FirstBound.lean
+Checking PF7/Blocks.lean
+Checking PF7/UpperPoint.lean
+Checking PF7/UpperMean.lean
+Checking PF7/Proposition8.lean
+Checking PF7/Untwist.lean
+Checking PF7/Filtering.lean
+Checking PF7/EquationOne.lean
+'PF7.Reduce.no_equation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Separation.lean
+Checking PF7/SingularForm.lean
+'PF7.Reduce.no_singular_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/SimpleSpectrum.lean
+Checking PF7/Perturb.lean
+Checking PF7/OpenPPT.lean
+Checking PF7/OpenTest.lean
+Checking PF7/StrictPPT.lean
+'PF7.Reduce.no_order_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Operator.lean
+Checking PF7/WitnessFrame.lean
+'PF7.PPT.strict_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Dual.lean
+'PF7.PPT.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/CompactHull.lean
+Checking PF7/TraceDual.lean
+Checking PF7/Atoms.lean
+Checking PF7/Primal.lean
+'PF7.PPT.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7/Explicit.lean
+'PF7.PPT.square_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PF7.lean
+PF7.Paper.no_scalar_solution (d j : ℕ) (hd : 11 ≤ d) (hj : j ≤ d / 2) (L u G W : ℝ) :
+  ¬PF7.Paper.Conditions (↑d) (↑(d - 2 * j)) L u G W
+PF7.Paper.no_moment_data {n k : ℕ} (x : Fin n → ℝ) (y : Fin k → ℝ) (d j : ℕ) (hd : 11 ≤ d) (hj : j ≤ d / 2)
+  (L u G W t w : ℝ) : ¬PF7.Paper.MomentData x y (↑d) (↑(d - 2 * j)) L u G W t w
+PF7.Paper.no_reduced_data {d p n : ℕ} (hd : 11 ≤ d) (a b : Fin d → ℝ) (x : Fin n → ℝ) (c : PF7.Paper.Costs p → ℝ)
+  (R : PF7.Paper.Costs p → PF7.Paper.Costs p → ℝ) (L u t w : ℝ) : ¬PF7.Paper.ReducedData a b x c R L u t w
+PF7.Paper.small_feasible (d : ℕ) (lo : 6 ≤ d) (hi : d ≤ 10) : PF7.Paper.Conditions (↑d) (↑(d % 2)) 0 (1 / 10) 0 0
+PF7.Traces.sandwich_moments {d p : ℕ} (A : PF7.Traces.Family d p) (t : Fin d → ℂ)
+  (S : PF7.Traces.Mat (PF7.Traces.Idx d)) (root : PF7.Traces.dot S S = PF7.Traces.H A) :
+  PF7.Traces.trace (PF7.Traces.K S t) = ↑(∑ i, Complex.normSq (PF7.Traces.first A t i)) ∧
+    PF7.Traces.trace (PF7.Traces.dot (PF7.Traces.K S t) (PF7.Traces.K S t)) =
+      ↑(∑ i, ∑ j, Complex.normSq (PF7.Traces.pair A t i j))
+PF7.Traces.tr1 {d p : ℕ} (A : PF7.Traces.Family d p) (t : Fin d → ℂ) :
+  ∑ x, PF7.Traces.B A t x x = ↑(∑ i, Complex.normSq (PF7.Traces.first A t i))
+PF7.Traces.tr2 {d p : ℕ} (A : PF7.Traces.Family d p) (t : Fin d → ℂ) :
+  ∑ x, ∑ y, PF7.Traces.B A t x y * PF7.Traces.B A t y x = ↑(∑ i, ∑ j, Complex.normSq (PF7.Traces.pair A t i j))
+'PF7.ok11' does not depend on any axioms
+'PF7.ok63' does not depend on any axioms
+'PF7.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.finite_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.big_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Paper.no_scalar_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Paper.no_moment_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Paper.cost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Paper.spectrum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Paper.no_reduced_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Traces.tr1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Traces.tr2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Traces.sandwich_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Paper.controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Paper.small_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.lemma4 {d p : ℕ} {β : Fin d → ℂ} {S : PF7.Traces.Mat (PF7.Traces.Idx d)} (A : PF7.Traces.Family d p)
+  (hb : PF7.Inertia.clearAxis β) (hs : PF7.Inertia.herm S) (root : PF7.Traces.dot S S = PF7.Traces.H A) :
+  (∃ (hk : (Matrix.of (PF7.Kbar S β)).IsHermitian),
+      ↑{i | 0 < hk.eigenvalues i}.card ≤ PF7.Paper.q (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β))) ∧
+    (PF7.Traces.trace (PF7.Kbar S β) =
+        PF7.Phase.uniform fun t => ↑(PF7.Inertia.trObs A (PF7.Inertia.rotate β PF7.Phase.wave t))) ∧
+      (PF7.Traces.trace (PF7.Kbar S β)).re ≤
+        √(PF7.Paper.q (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β))) *
+          PF7.Inertia.secondAvg PF7.Phase.uniform PF7.Phase.wave A β
+PF7.lemma4_inequality {d p : ℕ} {β : Fin d → ℂ} (A : PF7.Traces.Family d p) (hb : PF7.Inertia.clearAxis β)
+  (pos : (Matrix.of (PF7.Traces.H A)).PosSemidef) :
+  PF7.Inertia.firstAvg PF7.Phase.uniform PF7.Phase.wave A β ≤
+    √(PF7.Paper.q (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β))) *
+      PF7.Inertia.secondAvg PF7.Phase.uniform PF7.Phase.wave A β
+PF7.no_normalized_pencil {d p : ℕ} {β : Fin d → ℂ} {k : ℕ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} {L u : ℝ} (hd : 11 ≤ d)
+  (a : PF7.Inertia.PencilData A σ c β L u) (est : PF7.Inertia.EstimateGoal PF7.Phase.uniform PF7.Phase.wave A β L u) :
+  False
+'PF7.Phase.uniform_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Phase.T_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Phase.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Inertia.positive_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Inertia.hermitian_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Inertia.gram_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.inertia_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.lemma4_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.no_normalized_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Inertia.exclude_witness {d p k : ℕ} {A : PF7.Traces.Family d (p + 1)} {σ : PF7.Paper.Costs k ≃ Fin p}
+  {c : PF7.Paper.Costs k → ℝ} {W : Matrix (Fin d) (Fin d) ℂ → ℝ} {b : PF7.Paper.Costs k → ℝ} {β : Fin d → ℂ} {L u : ℝ}
+  (hd : 11 ≤ d) (idcol : PF7.Inertia.startsId A) (pos : (Matrix.of (PF7.Traces.H A)).PosSemidef)
+  (cn : ∀ (i : PF7.Paper.Costs k), 0 < c i) (largest : ∀ (i : PF7.Paper.Costs k), c i ≤ c none) (total : ∑ i, c i < 1)
+  (lead : c none = 1 - u) (diag : PF7.Inertia.leading A σ c β) (phase : ∑ i, β i ^ 2 = ↑(↑d - L)) (pn : 0 ≤ ↑d - L)
+  (w : PF7.Inertia.WitnessData A σ c W b) (est : PF7.Inertia.EstimateGoal PF7.Phase.uniform PF7.Phase.wave A β L u) :
+  False
+PF7.Phase.mean_U {d : ℕ} {β : Fin d → ℂ} (hb : PF7.Inertia.clearAxis β) :
+  (PF7.Phase.uniform fun t => ∑ i, PF7.Phase.Z (β i) t) = ↑(∑ i, PF7.Paper.sgn (PF7.Inertia.axis β i))
+PF7.Phase.mean_error_sq {b : ℂ} (hn : b.re ≠ 0) :
+  (PF7.Phase.uniform fun t => ↑(Complex.normSq (PF7.Phase.Z b t - ↑(PF7.Paper.sgn b.re)))) =
+    ↑(Complex.normSq (b - ↑(PF7.Paper.sgn b.re)) / |b.re|)
+PF7.Phase.signed_G {d : ℕ} {β : Fin d → ℂ} (hb : PF7.Inertia.clearAxis β) :
+  (PF7.Phase.uniform fun t => ↑(Complex.normSq (∑ i, ↑(PF7.Paper.sgn (β i).re) * PF7.Phase.delta (β i) t))) =
+    PF7.Phase.uniform fun t => ↑(Complex.normSq (∑ i, PF7.Phase.delta (β i) t))
+'PF7.Inertia.exclude_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Phase.mean_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Phase.mean_error_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PF7.Phase.signed_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Phase.lemma5 {d : ℕ} {β : Fin d → ℂ} {L : ℝ} (r : PF7.Phase.Region β L) :
+  ∑ i, (PF7.Phase.uniform fun t => ↑(Complex.normSq (PF7.Phase.delta (β i) t))).re ≤ PF7.Paper.F L ∧
+    (PF7.Phase.uniform fun t => ∑ i, PF7.Phase.Z (β i) t) = ↑(∑ i, PF7.Paper.sgn (PF7.Inertia.axis β i)) ∧
+      (PF7.Phase.ms fun t => ∑ i, ↑(PF7.Paper.sgn (β i).re) * PF7.Phase.delta (β i) t) = PF7.Phase.G β ∧
+        0 ≤ PF7.Phase.G β ∧ PF7.Phase.G β ≤ PF7.Paper.upperG (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L
+'PF7.Phase.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Phase.lemma6 {d : ℕ} {β : Fin d → ℂ} {L : ℝ} (r : PF7.Phase.Region β L) (phase : ∑ i, (β i).re * (β i).im = 0) :
+  PF7.Phase.ms (PF7.Phase.discrepancy β) ≤ PF7.Paper.upperO (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L
+'PF7.Phase.lemma6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Phase.column_envelopes {d : ℕ} {β : Fin d → ℂ} {L : ℝ} {p k : ℕ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} {u : ℝ} (a : PF7.Inertia.PencilData A σ c β L u)
+  (hl : L < 1) :
+  ∑ i, PF7.Phase.individual (β i) ≤ PF7.Paper.F L ∧
+    0 ≤ PF7.Phase.G β ∧
+      PF7.Phase.G β ≤ PF7.Paper.upperG (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L ∧
+        PF7.Phase.ms (PF7.Phase.discrepancy β) ≤ PF7.Paper.upperO (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L
+'PF7.Phase.column_envelopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Det.lemma7 {d : ℕ} {β : Fin d → ℂ} {L : ℝ} (hd : 0 < ↑d) (r : PF7.Phase.Region β L)
+  (phase : ∑ i, (β i).re * (β i).im = 0) {C : PF7.Det.Mat d} (h : PF7.Det.tailRadius β C) :
+  PF7.Phase.ms (PF7.Det.cross β C) ≤ PF7.Paper.mixed (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L ∧
+    ∀ (t : ℝ), Complex.normSq (PF7.Det.Tm β t * C * (PF7.Det.Tm β t * C)).trace ≤ PF7.Paper.tail (↑d) L
+'PF7.Det.lemma7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Bounds.lemma7_columns {d p k : ℕ} {β : Fin d → ℂ} {L u : ℝ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} (hd : 0 < ↑d) (a : PF7.Inertia.PencilData A σ c β L u)
+  (hl : L < 1) {z : Fin k → ℂ} (q : ∑ i, Complex.normSq (z i) ≤ 1) :
+  PF7.Phase.ms (PF7.Det.cross β (PF7.Bounds.mixCol A σ c z)) ≤
+      PF7.Paper.mixed (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L ∧
+    ∀ (t : ℝ),
+      Complex.normSq (PF7.Det.Tm β t * PF7.Bounds.mixCol A σ c z * (PF7.Det.Tm β t * PF7.Bounds.mixCol A σ c z)).trace ≤
+        PF7.Paper.tail (↑d) L
+'PF7.Bounds.lemma7_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Bounds.polar_tail {d p k : ℕ} {β : Fin d → ℂ} {L u : ℝ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} (hd : 0 < ↑d) (a : PF7.Inertia.PencilData A σ c β L u)
+  (hl : L < 1) (t : ℝ) (i j : Fin k) :
+  Complex.normSq (PF7.Det.Tm β t * PF7.Bounds.col A σ c i * (PF7.Det.Tm β t * PF7.Bounds.col A σ c j)).trace ≤
+    PF7.Paper.tail (↑d) L
+'PF7.Bounds.polar_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Bounds.first_lower {d p k : ℕ} {β : Fin d → ℂ} {L u : ℝ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} (a : PF7.Inertia.PencilData A σ c β L u)
+  (r : PF7.Phase.Region β L) :
+  (1 - u) * (PF7.Paper.S (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) + PF7.Phase.G β) +
+        u * PF7.Paper.C₀ (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L +
+      PF7.Bounds.W A σ β ≤
+    PF7.Inertia.firstAvg PF7.Phase.uniform PF7.Phase.wave A β
+'PF7.Bounds.first_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Bounds.second_upper {d p k : ℕ} {β : Fin d → ℂ} {L u : ℝ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} (hd : 0 < ↑d) (a : PF7.Inertia.PencilData A σ c β L u)
+  (r : PF7.Phase.Region β L) :
+  PF7.Inertia.secondAvg PF7.Phase.uniform PF7.Phase.wave A β ≤
+    √(PF7.Paper.radicand (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L u (PF7.Phase.G β) (PF7.Bounds.W A σ β)) +
+      PF7.Paper.F L
+'PF7.Bounds.second_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Bounds.estimates {d p k : ℕ} {β : Fin d → ℂ} {L u : ℝ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} (hd : 0 < ↑d) (a : PF7.Inertia.PencilData A σ c β L u)
+  (hl : L < 1) : PF7.Inertia.Estimates PF7.Phase.uniform PF7.Phase.wave β A L u (PF7.Phase.G β) (PF7.Bounds.W A σ β)
+'PF7.Bounds.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Bounds.proposition8 {d p k : ℕ} {β : Fin d → ℂ} {L u : ℝ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} (hd : 0 < ↑d) (a : PF7.Inertia.PencilData A σ c β L u)
+  (hl : L < 1) :
+  ((1 - u) * (PF7.Paper.S (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) + PF7.Phase.G β) +
+          u * PF7.Paper.C₀ (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L +
+        PF7.Bounds.W A σ β) /
+      √(PF7.Paper.q (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β))) ≤
+    √(PF7.Paper.radicand (↑d) (PF7.Paper.imbalance (PF7.Inertia.axis β)) L u (PF7.Phase.G β) (PF7.Bounds.W A σ β)) +
+      PF7.Paper.F L
+'PF7.Bounds.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Bounds.no_pencil {d p k : ℕ} {β : Fin d → ℂ} {L u : ℝ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} (hd : 11 ≤ d) : ¬PF7.Inertia.PencilData A σ c β L u
+'PF7.Bounds.no_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Bounds.no_witness {d p k : ℕ} {β : Fin d → ℂ} {L u : ℝ} {A : PF7.Traces.Family d (p + 1)}
+  {σ : PF7.Paper.Costs k ≃ Fin p} {c : PF7.Paper.Costs k → ℝ} {w : PF7.Det.Mat d → ℝ} {b : PF7.Paper.Costs k → ℝ}
+  (hd : 11 ≤ d) (idcol : PF7.Inertia.startsId A) (pos : (Matrix.of (PF7.Traces.H A)).PosSemidef)
+  (cn : ∀ (i : PF7.Paper.Costs k), 0 < c i) (largest : ∀ (i : PF7.Paper.Costs k), c i ≤ c none) (total : ∑ i, c i < 1)
+  (lead : c none = 1 - u) (diag : PF7.Inertia.leading A σ c β) (phase : ∑ i, β i ^ 2 = ↑(↑d - L)) (pn : 0 ≤ ↑d - L)
+  (witness : PF7.Inertia.WitnessData A σ c w b) : False
+'PF7.Bounds.no_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Reduce.no_equation_one {d p k : ℕ} {A : PF7.Traces.Family d (p + 1)} {σ : PF7.Paper.Costs k ≃ Fin p}
+  {c : PF7.Paper.Costs k → ℝ} (hd : 11 ≤ d) (idcol : PF7.Inertia.startsId A)
+  (pos : (Matrix.of (PF7.Traces.H A)).PosSemidef) (cn : ∀ (i : PF7.Paper.Costs k), 0 < c i)
+  (largest : ∀ (i : PF7.Paper.Costs k), c i ≤ c none) (total : ∑ i, c i < 1) (b : PF7.Reduce.budget A σ c)
+  (e : PF7.Reduce.hasEigenbasis (Matrix.of (A (σ none).succ))) : False
+'PF7.Reduce.no_equation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.Reduce.no_order_form {d p k : ℕ} {A : PF7.Traces.Family d (p + 1)} {σ : PF7.Paper.Costs k ≃ Fin p} {a : ℝ}
+  {b : PF7.Paper.Costs k → ℝ} (hd : 11 ≤ d) (pos : (Matrix.of (PF7.Traces.H A)).PosDef) (ha : 0 < a)
+  (sum : ∑ i, b i < a) (test : PF7.Reduce.singular_test A σ a b) : False
+'PF7.Reduce.no_order_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.PPT.strict_dual {d : ℕ} {M D : PF7.PPT.Op d} (hd : 11 ≤ d) (hD : Matrix.PosSemidef D)
+  (ppt : Matrix.PosDef (PF7.PPT.pt D)) (hm : Matrix.IsHermitian M) (w : PF7.PPT.nonnegSing M) : 0 ≤ (M * D).trace.re
+'PF7.PPT.strict_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.PPT.dual {d : ℕ} (hd : 11 ≤ d) {D M : PF7.PPT.Op d} (hD : Matrix.PosSemidef D)
+  (ppt : Matrix.PosSemidef (PF7.PPT.pt D)) (hm : Matrix.IsHermitian M) (w : PF7.PPT.nonnegSing M) : 0 ≤ (M * D).trace.re
+'PF7.PPT.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.PPT.theorem1 {d : ℕ} (hd : 11 ≤ d) {D : PF7.PPT.Op d} (positive : Matrix.PosSemidef D)
+  (ppt : Matrix.PosSemidef (PF7.PPT.pt D)) : PF7.PPT.SchmidtAtMost D (d - 1)
+'PF7.PPT.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PF7.PPT.square_ppt {n : ℕ} (hn : 11 ≤ n) (D : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ) (hD : D.PosSemidef)
+  (hΓ : (Matrix.of fun x y => D (x.1, y.2) (y.1, x.2)).PosSemidef) :
+  ∃ r X,
+    (∀ (i : Fin r), (X i).rank ≤ n - 1) ∧
+      ∀ (i j k l : Fin n), D (i, j) (k, l) = ∑ a, X a i j * (starRingEnd ℂ) (X a k l)
+'PF7.PPT.square_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+All PF7 Lean modules checked successfully.

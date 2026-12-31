@@ -1,0 +1,2 @@
+1020 complete interval covers. 921 cost exclusions. 830 quadratic and tangent exclusions.
+Five rational control points and all 53 dimension summaries match.

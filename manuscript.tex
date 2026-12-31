@@ -1,0 +1,498 @@
+% UTF-8. Run pdflatex twice or latexmk -pdf manuscript.tex.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{inkblue}{HTML}{164767}
+\usepackage[colorlinks=true,linkcolor=inkblue,urlcolor=inkblue,citecolor=inkblue]{hyperref}
+\hypersetup{pdftitle={Nonmaximal Schmidt number of PPT states in square dimensions d >= 11},pdfauthor={Dylan Taylor},pdfsubject={Quantum information theory}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{inkblue}{Schmidt number of PPT states}}
+\fancyhead[R]{\footnotesize Dylan Taylor}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em plus .1em minus .09em}
+\setlength{\emergencystretch}{2.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{inkblue} Nonmaximal Schmidt number of PPT states\\[4pt]
+in square dimensions $d\ge 11$\par}
+\vspace{9pt}
+{\large Dylan Taylor}\\[2pt]
+Independent Researcher \quad
+\href{https://orcid.org/0009-0002-2407-2482}{ORCID 0009-0002-2407-2482}\\[2pt]
+{\small Preprint v1.0.0 \quad 31 December 2026 \quad \href{https://creativecommons.org/licenses/by/4.0/}{\textcopyright\ 2026 Dylan Taylor. CC BY 4.0}}
+\end{center}
+\begin{abstract}
+We prove that every state on $\mathbb C^d\otimes\mathbb C^d$ with positive partial transpose (PPT) has Schmidt number at most $d-1$ for every $d\ge11$. The main step is to average a family of weighted swap operators before counting positive eigenvalues. The average cancels the interactions between two spectral groups. A determinant estimate bounds the terms coupling the leading columns to the remaining columns. These estimates give an analytic contradiction for $d\ge64$ and a finite rational certificate for $11\le d\le63$. A Lean 4 formalization proves the state theorem directly from the two positivity assumptions. We also exhibit strict feasible points for the two final scalar inequalities for $6\le d\le10$.
+\end{abstract}
+
+\section*{\color{inkblue}1. Introduction}
+
+Can a state with positive partial transpose require a vector of full Schmidt rank in every pure-state decomposition? In square local dimension $d$, this asks whether a PPT state can have Schmidt number $d$ \cite{ref1}. Christandl, Müller-Hermes and Wolf formulated the square-dimensional conjecture in terms of Choi matrices \cite[Conjecture II.1]{ref2}. We answer the question in the negative for all $d\ge11$.
+
+\textbf{Theorem 1.} Let $d\ge11$ and let $D$ be a positive semidefinite operator on $\mathbb C^d\otimes\mathbb C^d$. If $D^\Gamma\succeq0$, then there are finitely many matrices $X_a\in M_d(\mathbb C)$ such that
+
+\[
+D=\sum_a |X_a\rangle\langle X_a|,\qquad \operatorname{rank}X_a\le d-1\quad\text{for every }a.
+\]
+
+In particular, every nonzero such $D$ has Schmidt number at most $d-1$. Equivalently, every $(d-1)$-positive map from $M_d(\mathbb C)$ to itself is decomposable. We give the duality argument in Section 2.
+
+\textbf{Context.} Yang, Leung and Tang proved the map statement for $d=3$ \cite{ref3}. Lee \cite{ref4} and Diebra, Romero-Pallejà and Sanpera \cite{ref5} obtained the bound for $d=4$. Johnston and Lovitz \cite{ref6} constructed square PPT states with Schmidt number at least $d-\lfloor\sqrt{2d-1}\rfloor$. Thus even a bound excluding just the largest value addresses a regime in which PPT entanglement can use nearly all local dimensions.
+
+\textbf{Method and relation to prior work.} An and Lee \cite[Theorem 3, Lemma 4 and Corollary 8]{ref7} proved invertibility for the relevant witnesses, developed spectral-radius and trace bounds, and used polarization. Their criterion constrains the state spectrum. We derive the pencil bounds we need in Section 2 and impose no restriction on that spectrum. The key step is to average a weighted swap before counting its positive eigenvalues. Pairs of eigenvalues from opposite half-planes then make no contribution to the count. The determinant estimate of Section 5 controls the cost of changing the swap.
+
+\section*{\color{inkblue}2. From a PPT operator to a matrix pencil}
+
+Write $|X\rangle=\sum_{ij} X_{ij}|ij\rangle$, let $F$ interchange the two factors, and write $*$ for adjoint. Partial transposition means $(D^\Gamma)_{ij,kl}=D_{il,kj}$. We use $\operatorname{tr}$ on $M_d(\mathbb C)$ and $\operatorname{Tr}$ on the tensor product. The Schmidt rank of $|X\rangle$ is the matrix rank of $X$. The Schmidt number is the smallest uniform rank bound on the matrices in such a decomposition \cite{ref1}. For nonzero operators the usual state definition follows by dividing by the trace.
+
+\textbf{Duality.} The convex hull of $|X\rangle\langle X|$ with $X$ singular and $\operatorname{tr} X^*X=1$ is compact by Carathéodory's theorem. Its cone is closed, since the trace controls the scale. Separation therefore produces a Hermitian witness nonnegative on singular vectors whenever a positive operator lies outside this cone.
+
+Under the Choi convention $J(\Phi)=\sum_{ij} E_{ij}\otimes\Phi(E_{ij})$, $k$-positivity means nonnegativity of $J(\Phi)$ on vectors of Schmidt rank at most $k$. Indeed, testing the amplified map on a pure input vector with components $u_a$ and an output test vector with components $v_a$ gives the quadratic form on $\sum_{a=1}^k\overline{u_a}\otimes v_a$. Such sums exhaust these vectors. The dual of the PPT cone is the sum of the positive cone and its partial transpose. This sum is closed since the two positive summands have bounded traces along a convergent sequence. A matrix $P+Q^\Gamma$ with $P,Q\succeq0$ corresponds to the sum of a completely positive map and the output transpose of another one, by the Choi criterion \cite{ref8}. This is the definition of a decomposable map. Taking the two closed dual cones proves the equivalence.
+
+\textbf{Lemma 2.} A counterexample gives a family $A_0=I,A_1,\ldots,A_p$ and positive costs $c_1,\ldots,c_p$ satisfying
+
+\begin{equation}
+\begin{gathered}
+H=\left(\sum_{i=0}^p |A_i\rangle\langle A_i|\right)^\Gamma\succeq0,\qquad
+\sum_{i=1}^p c_i<1,\\
+\rho\left(\sum_{i=1}^p z_i A_i\right)^2\le \sum_{i=1}^p c_i |z_i|^2 .
+\end{gathered}
+\tag{1}
+\end{equation}
+
+Here $\rho$ is the spectral radius and the last bound holds for all complex coefficients. We may take $H$ to be positive definite and $A_1$ diagonalizable with distinct eigenvalues, after ordering $c_1=\max c_i$.
+
+\textbf{Proof.} Let $W$ separate a PPT operator $D$ from the singular cone, so $\operatorname{Tr}(WD)<0$. Add a sufficiently small positive multiple of the identity to $D$. The strict inequality persists, and both $D$ and $D^\Gamma$ are now positive definite.
+
+Factor $D=ZZ^*$ with $Z$ invertible. A two-dimensional subspace of matrices contains a nonzero singular matrix, since either a generator is singular or the determinant pencil has a complex root. Thus $W$ has at most one negative eigenvalue. Diagonalize $Z^*WZ$ by a unitary column change. Its trace is negative, so its entries after diagonalization are $-a,b_1,\ldots,b_p$ with $a>0$, $b_i\ge0$ and $\sum_i b_i<a$.
+
+\subsection*{Normalization and perturbation}
+
+Call the resulting columns $|X_i\rangle$. Then $X_0$ is invertible by negativity. Put $A_i=X_0^{-1}X_i$ and choose $c_i>b_i/a$ with $\sum_i c_i<1$. If $\lambda$ is an eigenvalue of $\sum_i z_iA_i$, the matrix $\lambda X_0-\sum_i z_iX_i$ is singular. Evaluation of $W$ gives $a|\lambda|^2\le\sum_i b_i|z_i|^2$. Left multiplication by $X_0^{-1}$ is an invertible local filter and preserves strict PPT.
+
+The strict margin is uniform on the coefficient sphere. More explicitly, on the unit sphere in $(\lambda,z)$, either the determinant is nonzero or $|\lambda|^2<\sum_i c_i|z_i|^2$. The union of the two open conditions still covers the sphere under sufficiently small perturbations, by compactness. Strict positivity of $H$ also persists. To perturb a maximum-cost column, interpolate it linearly toward a diagonal matrix with distinct entries. The resultant of the characteristic polynomial and its derivative is nonzero at the diagonal endpoint, so it vanishes at only finitely many parameters. Choose a sufficiently small parameter outside this set. A simultaneous similarity $A_i\mapsto R A_i R^{-1}$ is the local filter $R\otimes(R^{-1})^T$ and fixes $I$. This proves Lemma 2.
+
+\subsection*{Concentration of the leading spectrum}
+
+\textbf{Lemma 3 (concentration).} Put $n=d^2$, $h=(d-1)/(d+1)$, $v=c_1$, $u=1-v$ and $B=A_1/\sqrt v$. Choose the phase so $\operatorname{tr} B^2=dr\ge0$. Let $\beta_j=x_j+i y_j$ be its eigenvalues. Define
+
+\[
+l_j=1-x_j^2+y_j^2,\quad L=\sum_j l_j=d(1-r),\quad
+\epsilon=1-L,\quad D_0=\sqrt{\epsilon}.
+\]
+
+For $d\ge11$ we have $u<1/8$, $r^2\ge h$, $0\le L\le d(1-\sqrt h)<1$. In particular $x_j\ne0$ and $|x_j|\ge D_0$. Write $\sigma_j=\operatorname{sign}(x_j)$, $m=|\sum_j\sigma_j|$, $k=(d+m)/2$. Then
+
+\begin{equation}
+h+\frac{2h(1-u)}{d^2}(m-L)_+^2
+\le r^2-(4r^2-2)u+(3r^2-1)u^2 .
+\tag{2}
+\end{equation}
+
+Here $a_+=\max(a,0)$.
+
+\textbf{Proof.} From $(|A\rangle\langle A|)^\Gamma F=A\otimes A^*$, the Hermitian $H^{1/2} F H^{1/2}$ has first two traces $n+t$ and $n+2t+w$, with
+
+\[
+t=\sum_{i>0}|\operatorname{tr} A_i|^2,\qquad
+w=\sum_{i,j>0}|\operatorname{tr}(A_i A_j)|^2 .
+\]
+
+Indeed, expand the first and second powers and take tensor-product traces. Congruence bounds the positive index by $d(d+1)/2$. Applying Cauchy--Schwarz to the positive eigenvalues gives $(n+t)^2\le d(d+1)(n+2t+w)/2$, hence $w/n\ge h+2ht/n$.
+
+\subsection*{The cost constraint}
+
+The complex symmetric matrix $M_{ij}=\operatorname{tr}(A_iA_j)/(d\sqrt{c_i c_j})$, $i,j>0$, satisfies $|z^TMz|\le\|z\|^2$ by (1), since the trace of a square is the sum of squared eigenvalues. Apply the bound to $z=x+y$ and $z=x-y$ and subtract the forms. The parallelogram identity gives $4|x^T M y|\le4$ for unit $x,y$. Thus all squared row and column norms are at most one. Using $2c_ic_j\le c_i^2+c_j^2$ gives $w/n\le\sum_i c_i^2<v$. Also $\sum_i c_i^2<v^2+(1-v)^2$. Now $v>h\ge5/6$ selects the larger branch of the quadratic inequality, so $v>(1+\sqrt{2h-1})/2>7/8$.
+
+The off-diagonal part of row one has squared norm at most $1-r^2$. Bounding the remaining tail by $u^2$ gives
+
+\[
+w/n\le v^2 r^2+2vu(1-r^2)+u^2.
+\]
+
+The right side increases with $r^2$. At $r^2=h$ it is at most $h$ because $(4h-2)vu-(1-h)u^2\ge0$. The lower bound $w/n\ge h$ now gives $r^2\ge h$. The bound on $L$ follows since $\sqrt h>1-1/d$. Each $|\beta_j|\le1$, so $l_j\ge0$ and $\sum_j(1-|x_j|)\le L$. Use $t\ge v|\operatorname{tr}B|^2\ge v(m-L)_+^2$ and expand the last upper bound to obtain (2).
+
+\section*{\color{inkblue}3. Averaging before taking the positive index}
+
+Work in a basis with $B$ diagonal as allowed by Lemma 2. The positive index of a Hermitian matrix is its number of strictly positive eigenvalues, counted with multiplicity. Let $\mathbb E$ denote uniform averaging over $-\pi/2<\theta<\pi/2$. Write $c=\cos\theta$, $s=\sin\theta$ and set
+
+\[
+X=cB-isI,\qquad Y=cI-isB,\qquad T=X^{-1},\qquad Z=TY .
+\]
+
+The inverse exists up to both endpoints since all $x_j$ are nonzero. Define
+
+\[
+\begin{gathered}
+Q_\theta=(T^*\otimes T)F,\quad K_\theta=H^{1/2}Q_\theta H^{1/2},
+\quad K=\mathbb E K_\theta,\\
+ S=d^2+m^2,\quad q=(S+2d)/4 .
+\end{gathered}
+\]
+
+\textbf{Lemma 4 (averaged inertia).} The Hermitian matrix $K$ has at most $q$ positive eigenvalues. With $N_{ij}=\operatorname{tr}(TA_i TA_j)$ for $0\le i,j\le p$,
+
+\begin{equation}
+\mathbb E\sum_{i=0}^p|\operatorname{tr}(TA_i)|^2
+=\operatorname{Tr}K\le \sqrt q\,\mathbb E\|N\|_F .
+\tag{3}
+\end{equation}
+
+\textbf{Proof.} The diagonal coefficients multiplying the swap in $\mathbb E Q_\theta$ are, on substituting $t=\tan\theta$,
+
+\[
+\frac1\pi\int_{\mathbb R}\frac{dt}{(\overline{\beta_i}+it)(\beta_j-it)}
+=
+\begin{cases}
+2\sigma_i/(\overline{\beta_i}+\beta_j),&\sigma_i=\sigma_j,\\
+0,&\sigma_i\ne\sigma_j .
+\end{cases}
+\]
+
+For equal signs use partial fractions and $\int_{-R}^R(z+it)^{-1}dt\to\pi\operatorname{sign}(\operatorname{Re} z)$. Opposite signs give zero by the same computation, or continuity for coincident poles. On each same-sign group the diagonal entries on $|ii\rangle$ are positive. Each pair $|ij\rangle,|ji\rangle$ in that group forms a two-dimensional block with zero diagonal and nonzero conjugate off-diagonal entries. It contributes one positive and one negative eigenvalue. Pairs across the two groups make no contribution. The count is $k(k+1)/2+(d-k)(d-k+1)/2=q$. Congruence cannot increase the positive index.
+
+The identity $FH=\sum A_i^*\otimes A_i$ gives $\operatorname{Tr}K_\theta=\sum_i|\operatorname{tr}(TA_i)|^2$ and $\operatorname{Tr}K_\theta^2=\sum_{ij}|\operatorname{tr}(TA_iTA_j)|^2$ by cyclicity. Use Cauchy--Schwarz on the positive eigenvalues of the average and $\|K\|_F\le\mathbb E\|K_\theta\|_F$. The index count applies to the average, whereas the two trace identities apply at each angle.
+
+\section*{\color{inkblue}4. The two leading columns}
+
+Replace $A_1$ temporarily by $B$ when computing an upper bound on $\|N\|_F$. This increases the absolute values of the affected entries. We do not change $H$ or assume positivity for this replacement. Rotate the columns $B,I$ to $X,Y$ by the unitary with rows $(c,-is)$ and $(-is,c)$. The Frobenius norm of the symmetric coefficient matrix is unchanged under this unitary congruence. Its leading block is
+
+\[
+\begin{pmatrix}d&U\\U&V\end{pmatrix},\qquad U=\operatorname{tr} Z,\qquad V=\operatorname{tr} Z^2 .
+\]
+
+Put $m_0=\sum\sigma_j$, $\delta_j=Z_{jj}-\sigma_j$ and $G=\mathbb E|U-m_0|^2$. Define the first two scalar bounds by
+
+\[
+\begin{gathered}
+F_0=\max\left\{\frac{(1-D_0)^2}{D_0},\ \frac{2}{\sqrt{1-L/2}}-2\right\},
+\\
+G_{12}=\min\left\{k F_0,\ L(k-1+1/D_0)\right\}.
+\end{gathered}
+\]
+
+Let $G_0$ be the minimum of $G_{12}$ and the quantity
+
+\begin{equation}
+\max\left\{\tfrac7{10} k L,\
+\left(\sqrt{F_0}+\sqrt{\tfrac7{10} k (L-\tfrac7{10})_+}\right)^2\right\}.
+\tag{4}
+\end{equation}
+
+\textbf{Lemma 5.} We have $\sum_j\mathbb E|\delta_j|^2\le F_0$ and
+
+\[
+\mathbb E U=m_0,\qquad
+\mathbb E\left|\sum_j\sigma_j\delta_j\right|^2=G\le G_0.
+\]
+
+\textbf{Proof.} With $a_j=(1-\sigma_j\beta_j)/(1+\sigma_j\beta_j)$, the convergent series
+
+\[
+\delta_j=2\sigma_j\sum_{\nu\ge1}a_j^\nu \exp(2i\nu\sigma_j\theta)
+\]
+
+has no constant term. Opposite signs occupy orthogonal frequencies. Its mean square is $f_j=4|a_j|^2/(1-|a_j|^2)=|\beta_j-\sigma_j|^2/|x_j|$. At fixed $l=l_j$, this equals $(2-l+2b)/\sqrt{1-l+b}-2$ for $b=y_j^2\in[0,l/2]$. The derivative has the sign of $2-3l+2b$, so its maximum is at an endpoint. These two endpoints give the functions defining $F_0$ at $l$. Both are convex and vanish at zero. For their maximum $F_0(l)$, convexity gives $F_0(l_j)\le(l_j/L)F_0(L)$ for $L>0$. At $L=0$ every term vanishes. This proves the first bound.
+
+Cauchy--Schwarz within each sign gives $G\le kF_0$. Alternatively $f_j\le l_j/|x_j|$. For a nonempty group of size $k'$ the square of $\sum\sqrt{f_j}$ is at most its total $l_j$ times $k'-1+1/D_0$, by convexity of $(1-l)^{-1/2}-1$. Add the two bounds for the orthogonal groups. Finally $F_0(l)\le 7l/10$ for $0\le l\le7/10$, by the endpoint and convexity. If all $l_j$ are this small, apply Cauchy--Schwarz in each sign group to obtain the first alternative in (4). Otherwise separate the unique large entry, with norm at most $\sqrt{F_0}$. The remaining sum has squared norm at most $7k(L-7/10)/10$ by orthogonality between signs. The triangle inequality gives the other alternative.
+
+\subsection*{Controlling the first two frequencies}
+
+\textbf{Lemma 6 (residual of the derivative).} Write $p_B=\operatorname{tr} B$, $\ell=s^2p_B+c^2\overline{p_B}$ and define
+
+\[
+R_0=\frac{L}{1+D_0},\quad J_0=R_0\frac{3+D_0}{(1+D_0)^2}\sqrt{L/2}.
+\]
+
+Then $\mathbb E|U-\ell|^2\le O_0$, where
+
+\[
+\begin{aligned}
+O_1&=R_0^2+G_0+J_0^2/2,\\
+O_2&=R_0^2+\frac{4L^2}{(1+D_0)^4}
+       +(J_0+R_0\sqrt{L/4})^2+F_0^2/4,\\
+O_0&=\min(O_1,O_2).
+\end{aligned}
+\]
+
+\textbf{Proof.} Put $b=\sum_j y_j$ and $q_j=|1+\sigma_j\beta_j|^2$. We have $|m_0-\operatorname{Re} p_B|\le\sum(1-|x_j|)\le R_0$. The first harmonic coefficient for entry $j$ is $2\sigma_j a_j$. Its real part is $2\sigma_j(1-|\beta_j|^2)/q_j$ and its imaginary part is $-4y_j/q_j$. In particular
+
+\[
+\sum_j |(4/q_j-1)y_j|\le J_0,
+\]
+
+since $0\le4/q_j-1\le(1-|x_j|)(3+D_0)/(1+D_0)^2$ and $|y_j|\le\sqrt{L/2}$. As $\ell=\operatorname{Re}p_B-i b\cos(2\theta)$, the nonconstant part of $U-\ell$ has mean square
+
+\[
+G+b^2/2-b\sum_j4y_j/q_j\le G+J_0^2/2 .
+\]
+
+This gives $O_1$. For the second bound group the two first harmonics by sign. The sum of absolute real coefficients is at most $2L/(1+D_0)^2$. For their imaginary parts the correction adds $b/2$ to each signed group. The error from replacing $4/q_j$ by one has Euclidean norm at most $J_0$. The remaining imbalance has norm $|\sum_j\sigma_j y_j|/\sqrt2\le R_0\sqrt{L/4}$, since $\sum_j x_j y_j=0$ by the chosen phase. Finally the frequencies beyond the first harmonic of each entry have norm $f_j/\sqrt{4+f_j}\le f_j/2$. Sum by the triangle inequality and use orthogonality of the constant, first and higher frequencies. This proves $O_2$.
+
+For clarity, the phase condition gives $\sum_j\sigma_jy_j=\sum_j\sigma_j(1-|x_j|)y_j$. Its modulus is at most $R_0\sqrt{L/2}$. This is where fixing the phase before averaging improves the estimate.
+
+\section*{\color{inkblue}5. A determinant estimate for the other columns}
+
+For any matrix $C=\sum_{i>1} z_i A_i/\sqrt{c_i}$ with $\sum_{i>1}|z_i|^2=1$, inequality (1) gives $\rho(b B+w C)^2\le |b|^2+|w|^2$. All estimates involving a tail are vacuous if it is empty.
+
+\textbf{Lemma 7.} Set
+
+\[
+\begin{gathered}
+J_*=\frac{1+\sqrt{2}/D_0}{1+\sqrt{2}D_0},\\
+P_\lambda=\frac{4d}{\lambda^2}\left[
+E_\lambda\left(d J_*+\frac{\lambda O_0}{2\epsilon}\right)-d\right],
+\end{gathered}
+\]
+
+with $(\lambda,E_\lambda)=(8/5,4954/1000)$ or $(2,739/100)$. Put $P_*=\min_\lambda P_\lambda$ and $B_*=(739/100)d^2/\epsilon^2$. Then
+
+\begin{equation}
+\mathbb E|\operatorname{tr}(ZTC)|^2\le P_*,
+\qquad |\operatorname{tr}(TCTC)|^2\le B_* .
+\tag{5}
+\end{equation}
+
+\subsection*{Bounding the determinant}
+
+\textbf{Proof, determinant envelope.} For complex variables $z,w$ write $X+zY+wC=a I+b B+w C$, with $a=-is+cz$, $b=c-isz$. The arithmetic-geometric mean inequality on squared eigenvalue moduli gives
+
+\[
+|\det(X+zY+wC)|^{2/d}
+\le |a|^2+|b|^2+|w|^2+
+\frac{2}{d}\operatorname{Re}\left(\overline a(b p_B+w\operatorname{tr} C)\right).
+\]
+
+The right side is a nonnegative Hermitian quadratic form in $(1,z,w)$ because the same estimate holds with a free homogeneous constant. Using $1+x\le\exp(x)$, define
+
+\[
+f(z,w)=\det(X+zY+wC)
+ \exp\left(cs\operatorname{Im}p_B-\ell z-isw\operatorname{tr}C\right).
+\]
+
+Then $|f|\le\exp(Q(z,w)/2)$, where the positive semidefinite form is
+
+\[
+Q(z,w)=A|z|^2+d|w|^2+2c\operatorname{Re}(\overline z w\operatorname{tr}C),
+\qquad A=d+2cs\operatorname{Im}p_B .
+\]
+
+Indeed the linear contribution in the exponent before cancellation is $\operatorname{Re}(\ell z+is w\operatorname{tr}C)$ and the constant is $-cs\operatorname{Im}p_B$. In particular $A>0$ by the bound on the $y_j$.
+
+\textbf{Proof, denominator.} Within this proof write $D=|f(0,0)|$, a scalar depending on $\theta$. Its square is a product of factors
+
+\[
+(1-l_j c^2+2c^2 y_j^2-2cs y_j)\exp(2cs y_j).
+\]
+
+Each is at least $1-q_\theta l_j$ with $q_\theta=2c^2/(1+c^2)$. To see this, vary $l$ at fixed $y_j$ starting at $2y_j^2$. At that starting value put $z=2cs y_j$. Then $(1-z)e^z\ge1-z^2\ge1-2q_\theta y_j^2$. The first inequality uses $|z|<1$ and $e^z\ge1+z$. The ratio of the factor to $1-q_\theta l$ is nondecreasing because $1+2c^2y_j^2-2cs y_j\ge1-s^2/2$ and $q_\theta(1-s^2/2)=c^2$. Multiplying the bounds yields
+
+\[
+D^2\ge1-q_\theta L\ge\epsilon,\qquad
+D^{-2}\le\frac{1+c^2}{s^2+2\epsilon c^2}.
+\]
+
+The upper bound is even in $\theta$. To integrate it, put $a=\sqrt{2\epsilon}$ and $t=\tan\theta$. Partial fractions give
+
+\[
+\frac1\pi\int_{\mathbb R}\frac{t^2+2}{(t^2+1)(t^2+a^2)}\,dt
+=\frac{a+2}{a(a+1)}=J_* .
+\]
+
+The value at $a=1$ follows by continuity. The integrand before substitution is at most $1/\epsilon$, so $J_*\le1/\epsilon$. Since $A>0$, we can multiply by the even upper bound for $D^{-2}$. The odd part of $A$ then integrates to zero, giving $\mathbb E(A/D^2)\le dJ_*$.
+
+\subsection*{Mixed and pure coefficients}
+
+\textbf{Proof, derivatives.} Subscripts denote derivatives at the origin, where $f\ne0$. Differentiating the log determinant locally gives
+
+\[
+f_z/f=U-\ell,\qquad
+-\operatorname{tr}(ZTC)= f_{zw}/f-(U-\ell) f_w/f .
+\]
+
+For completeness, we derive the joint coefficient estimate. Along every unit direction $x$ for $Q$, Parseval on a circle of radius $\sqrt\lambda$ gives
+
+\[
+D^2+\lambda|df(x)|^2+\tfrac14\lambda^2|d^2f(x,x)|^2\le e^\lambda .
+\]
+
+Normalize the two coordinate directions to $a_1,a_2$ in this form. Give $a_2$ a phase such that their inner product is purely imaginary. Then $(a_1\pm a_2)/\sqrt2$ are both unit directions. Average the two inequalities. The average of the squared first derivatives is $(|df(a_1)|^2+|df(a_2)|^2)/2$. The second derivative contribution dominates $|d^2 f(a_1,a_2)|^2$ before its prefactor, by expanding the two signs. Drop the first derivative in direction $a_1$ to obtain
+
+\[
+\frac{\lambda^2|f_{zw}|^2}{4Ad}+\frac{\lambda|f_w|^2}{2d}\le e^\lambda-D^2 .
+\]
+
+This argument only uses the two positive diagonal entries of the semidefinite form. Weighted Cauchy--Schwarz gives
+
+\[
+|\operatorname{tr}(ZTC)|^2\le
+\frac{4d}{\lambda^2}
+\left(A+\frac{\lambda}{2}|U-\ell|^2\right)
+\left(\frac{e^\lambda}{D^2}-1\right).
+\]
+
+To see the weights, put $H=f_w/f$, $N=f_{zw}/f$ and $R=U-\ell$. For $\tau=\lambda/2$ the required inequality follows from
+
+\[
+A\tau|RH-N|^2\le(A+\tau|R|^2)(\tau|N|^2+A|H|^2).
+\]
+
+The difference is $|\tau\overline R N+A H|^2$. Indeed, dividing the joint estimate by $D^2$ bounds $\tau|N|^2+A|H|^2$ by $(Ad/\tau)(e^\lambda/D^2-1)$.
+
+Average the mixed bound, drop the nonpositive term involving $-|U-\ell|^2$, and apply Lemma 6 and the denominator bounds. This yields $P_*$. For the second estimate in (5), the $w^2$ coefficient in $f(0,w)f(0,-w)$ equals $-f(0,0)^2\operatorname{tr}(TCTC)$.
+
+On the circle of radius $1/\sqrt d$ the product has modulus at most $e$. Cauchy's estimate thus gives $D^2|\operatorname{tr}(TCTC)|\le ed$. Squaring and using $D^2\ge\epsilon$ yields $B_*$. For each stated $\lambda$, the Taylor sum for $e^\lambda$ through degree 17 plus $\lambda^{18}/(18!(1-\lambda/19))$ is below $E_\lambda$. This proves Lemma 7.
+
+\section*{\color{inkblue}6. The necessary scalar inequality}
+
+\textbf{Proposition 8.} Under the hypotheses of Lemmas 2 and 3, write
+
+\[
+W=\sum_{j>1}\mathbb E|\operatorname{tr}(TA_j)|^2,\qquad
+C_0=\left(S/2-\sqrt{S G_0/2}\right)_+ .
+\]
+
+Then
+
+\begin{equation}
+\frac{v(S+G)+u C_0+W}{\sqrt q}
+\le \sqrt{2S+6G+2W+2uP_*+u^2 B_*}+F_0 .
+\tag{6}
+\end{equation}
+
+\textbf{Proof.} On the left of (3) the two principal columns give $v(d^2+|U|^2)+u|\operatorname{tr} T|^2$ before averaging, by the unitary rotation in Section 4. Now $\operatorname{tr}T=is d+cU$. Put $\Delta=U-m_0$. The average of $|is d+c m_0|^2$ is $S/2$. In the cross term with $c\Delta$ the factor $-ics d+c^2m_0$ can be centered by subtracting $m_0/2$ as $\mathbb E\Delta=0$. Its centered mean square is $S/8$. Thus $\mathbb E|\operatorname{tr}T|^2\ge C_0$ by Cauchy--Schwarz. This proves the required lower bound.
+
+For the upper bound after rotation, remove $\sum_j\delta_j^2$ from the entry $V$. Its expected absolute value is at most $F_0$. The remaining entry is $d+2\sum_j\sigma_j\delta_j$, of mean square $d^2+4G$. Together the four leading entries have mean squared norm $2S+6G$ after the removal. The two off-diagonal rectangles contribute at most $2W+2uP_*$ by (5), applied separately to each normalized column. The symmetric tail matrix with entries $\operatorname{tr}(TA_iTA_j)/\sqrt{c_i c_j}$ has quadratic form bounded by $\sqrt{B_*}$ on the complex unit sphere. Polarization as in Lemma 3 bounds every entry by $\sqrt{B_*}$. Restoring weights bounds its squared Frobenius norm by $u^2 B_*$. Use the triangle inequality for the removed term and Cauchy--Schwarz for the mean of the remaining norm. Substitution into (3) proves (6).
+
+\section*{\color{inkblue}7. The analytic range}
+
+\textbf{Proposition 9.} No family supplied by Lemma 2 exists for $d\ge64$.
+
+\textbf{Proof.} First $\epsilon\ge1-d+d\sqrt h=h/(d\sqrt h+d-1)\ge1/(3d)$. By (2),
+
+\[
+u[(3v+1)r^2-1-v]\le r^2-h
+=\frac{2\epsilon}{d}-\frac{2}{d(d+1)}+\frac{L^2}{d^2}\le\frac{2\epsilon}{d}.
+\]
+
+The bracket is greater than $8/5$ for $d\ge64$ by $v>7/8$ and $r^2\ge63/65$. Hence $du/\epsilon\le5/4$. We have $F_0\le 1/D_0\le\sqrt{3d}$, $G_0\le d+\sqrt{3d}\le1.22d$, $R_0\le1$ and $J_0\le3/\sqrt2$. Thus $O_0\le1.3d$. Using $J_*\le1/\epsilon$ and the choice $\lambda=2$ in Lemma 7 gives
+
+\[
+P_*\le18d^2/\epsilon,\qquad B_*\le8d^2/\epsilon^2,\qquad
+6G+2uP_*+u^2 B_*\le54d .
+\]
+
+\subsection*{Completing the analytic estimate}
+
+Drop the nonnegative terms $vG+u C_0$ on the left of (6). We get $(v S+W)/\sqrt q\le\sqrt{2S+54d+2W}+\sqrt{3d}$. The left side increases faster in $W\ge0$ than the right side, since $q<2S$. Setting $W=0$ and dividing by $\sqrt S$ would force
+
+\[
+\frac{2(1-5/(4d))}{\sqrt{1+2/d}}
+\le \sqrt{2+54/d}+\sqrt{3/d}.
+\]
+
+At $d=64$ the left side exceeds $1.92$ and the right side is below $1.91$. The left side increases with $d$ and the right side decreases. This proves the proposition.
+
+\section*{\color{inkblue}8. Exact interval proof for the finite range}
+
+\textbf{Proposition 10.} The rational certificate in the accompanying source package excludes the family in Lemma 2 in each integer dimension from 11 through 63.
+
+\textbf{Reduction.} Enumerate $m=d\bmod 2,d\bmod 2+2,\ldots,d$ and cover $0\le L\le d(1-\sqrt h)$ by intervals $[a,b]$ with $b<1$. Throughout one interval, let $r_a^2=(1-a/d)^2$. A necessary condition from (2) is
+
+\[
+p(u)=r_a^2-(4r_a^2-2)u+(3r_a^2-1)u^2-h
+-\frac{2h(1-u)}{d^2}(m-b)_+^2\ge0 .
+\]
+
+The right side of (2) is increasing in $r^2$ for $0\le u\le1/8$. The polynomial $p$ is convex, and $p(1/8)<0$ even at $r_a^2=1$ without the last term. If $p(0)<0$ discard this interval. Otherwise the feasible values form an initial interval. Bisect $[0,1/8]$, keeping a right endpoint $u_+$ with $p(u_+)<0$ and a left endpoint with nonnegative value. Set $v_-=1-u_+$.
+
+Evaluate all upper envelopes at $L=b$. This is valid by monotonicity. In particular the two functions giving $F_0$ are increasing, as are the three upper bounds defining $G_0$. The same holds for $J_*,O_0,P_*,B_*$. For instance, $D_0$ decreases with $L$ and $(3+D_0)/(1+D_0)^2$ decreases with $D_0$. Let $C_-$ be a lower bound for $C_0$ from the upper value of $G_0$. Let $A_+$ be any upper bound for
+
+\[
+\sqrt{2S+2u_+P_*(b)+u_+^2 B_*(b)} .
+\]
+
+By the tangent bound on the square root the right side of (6) is at most $A_++(3G+W)/A_++F_0(b)$. Since $A_+>\sqrt q$, setting $W=0$ weakens the required inequality. Also $vS+uC_0\ge v_- S+u_+ C_-$ as $C_-\le S$. Every feasible point must therefore have
+
+\begin{equation}
+\frac{v_-S+u_+ C_-}{\sqrt q}-A_+-F_0(b)-
+\left(\frac3{A_+}-\frac{v_-}{\sqrt q}\right)_+G_0(b)\le0 .
+\tag{7}
+\end{equation}
+
+The tangent bound uses $\sqrt{x}\le A_++(x-A_+^2)/(2A_+)$ for $A_+>0$. The coefficient of $W$ after moving terms to the left is positive. Minimizing the remaining affine function of $G$ over $[0,G_0(b)]$ gives the last term of (7).
+
+\subsection*{Verification of the finite range}
+
+\textbf{Tangent certificate.} The accompanying program \texttt{verify.mjs} checks the $1{,}020$ admissible pairs $(d,m)$ by integer arithmetic. It represents grid points by integers in units of $10^{-12}$ and starts each row at $[0,d(1-\lfloor10^{12}\sqrt h\rfloor/10^{12})]$. It tests the sign of $p$ exactly by clearing its positive denominator. For intervals surviving the cost test, it performs 27 bisections in $u$, rounding midpoints down on the grid. It then evaluates a lower bound for the left side of (7).
+
+Products and quotients of nonnegative quantities are rounded outward. For a grid value $x=n/10^{12}$ the two bounds on its square root are $\lfloor\sqrt{10^{12}n}\rfloor/10^{12}$ and that number plus $10^{-12}$. The lower bound for $D_0$ is used in denominators and in the decreasing function $(3+D_0)/(1+D_0)^2$. In (7) we use a single rational value of $A_+$ in both places. For $C_-$ the square root is rounded up and the difference is truncated at zero.
+
+A lower bound greater than $1/1000$ excludes the interval. Otherwise the program bisects in $L$ and tests both children. It stops with an error if depth 22 is insufficient. The run ended with 921 leaves excluded by cost and 830 by (7). The smallest accepted lower bound was $0.001121954569$, at $d=11$. This measures the slack of a particular subdivision.
+
+\textbf{Alternative check.} For each interval a separate rational calculation bounds $u$ using the smaller root of $p$, trisects in $L$, and retains $G$ in the square. Put $p_0=v_- S+u_+C_--\sqrt q\,F_0(b)$ and $H_0=2S+2u_+P_*(b)+u_+^2 B_*(b)$. When $p_0>q$, the expression
+
+\[
+(p_0+v_- G+W)^2-q(H_0+6G+2W)
+\]
+
+increases in $W\ge0$. At $W=0$ minimize the quadratic in $G$ by clamping $(3q-p_0 v_-)/v_-^2$ to $[0,G_0(b)]$. Its positive minimum excludes the interval. This check used 500 trisections, leaving 985 cost exclusions and 1,035 quadratic exclusions. The two computations share the analytic estimates.
+
+\textbf{Conclusion of the proof.} The interval cover excludes every admissible pair in Proposition 10. Together with Proposition 9 this contradicts the necessary conditions obtained from Lemma 2 for every $d\ge11$. Duality in Section 2 gives the equivalent statement on maps. This proves Theorem 1.\hfill$\square$
+
+\section*{\color{inkblue}9. Scope and verification}
+
+\textbf{Limit of the relaxation.} Theorem 1 concerns equal local dimensions $d\ge11$. The argument does not settle the smaller dimensions. In particular, for $6\le d\le10$ take $L=G=W=0$, $u=1/10$ and $m=d\bmod 2$. Then $F_0=G_0=O_0=0$, $J_*=1$ and $C_0=S/2$. The right side minus the left side in (2) is at least $1/550$. In (6) the difference of the squared sides, right minus left, exceeds 20. Both tests therefore hold strictly. The companion calculation records all five pairs of rational differences.
+
+These scalars describe the relaxation only. In fact, $L=0$ forces every leading eigenvalue into $\{-1,1\}$, inconsistent with simple spectrum. Strict slack persists for small positive $L$ by continuity. Further subdivision of the same two scalar tests cannot exclude these points. Two places where the argument loses information are the triangle inequality in Lemma 4 and the separate estimates for each angle in Lemma 7.
+
+\subsection*{Machine-checked statement}
+
+The Lean 4 theorem \texttt{PF7.PPT.square\_ppt} takes $d\ge11$, a complex matrix $D$ indexed by pairs, and proofs of positivity of $D$ and of its second partial transpose. Its conclusion is the existence of a finite family satisfying
+
+\[
+D_{ij,kl}=\sum_a X_a(i,j)\overline{X_a(k,l)},\qquad
+\operatorname{rank}X_a\le d-1 .
+\]
+
+The verification includes the reduction to a pencil, the analytic bounds, and a separate interval certificate. The checker validates 1,917 leaves on a grid of scale $10^9$. Its partition differs from the tangent calculation above. The integer program and the alternative trisection calculation serve as reproducibility checks. Neither supplies an assumption to the Lean theorem.
+
+A clean replay with Lean and mathlib 4.37.1 compiled 92 supporting modules and the root file. The reported dependencies for the endpoint were \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The equivalence with decomposability is proved here in Section 2. The formal endpoint is the matrix decomposition.
+
+\subsection*{Data and code availability}
+
+The companion materials consist of the Lean source archive, replay instructions and verification log, together with an integer verifier, interval records, dimension summaries and control points. The \href{https://github.com/DTaylor2027/ppt-schmidt-number}{GitHub repository} includes the paper, proof and data. The three CSV tables are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}. A Harvard Dataverse deposit is planned.
+
+\subsection*{AI assistance}
+
+OpenAI Codex assisted with the mathematical investigation, proof development, implementation of the Lean formalization, computational checks and drafting of this manuscript.
+
+\begin{thebibliography}{8}
+
+\bibitem{ref1} B. M. Terhal and P. Horodecki. Schmidt number for density matrices. Physical Review A 61, 040301(R) (2000). \href{https://doi.org/10.1103/PhysRevA.61.040301}{doi:10.1103/PhysRevA.61.040301}.
+
+\bibitem{ref2} M. Christandl, A. Müller-Hermes and M. M. Wolf. When do composed maps become entanglement breaking? \href{https://arxiv.org/abs/1807.01266}{arXiv:1807.01266} (2018).
+
+\bibitem{ref3} Y. Yang, D. H. Leung and W. Tang. All 2-positive linear maps from $M_3$ to $M_3$ are decomposable. \href{https://arxiv.org/abs/1603.03534}{arXiv:1603.03534} (2016).
+
+\bibitem{ref4} S. Lee. Every two-ququart PPT state has Schmidt number at most three. \href{https://arxiv.org/abs/2612.11228}{arXiv:2612.11228} (2026).
+
+\bibitem{ref5} A. Diebra, J. Romero-Pallejà and A. Sanpera. Bounding the maximal Schmidt number of PPT entangled states. \href{https://arxiv.org/abs/2612.24949}{arXiv:2612.24949} (2026).
+
+\bibitem{ref6} N. Johnston and B. Lovitz. PPT states of almost maximal Schmidt number. \href{https://arxiv.org/abs/2609.11849}{arXiv:2609.11849} (2026).
+
+\bibitem{ref7} J. An and S. Lee. A threshold for maximal Schmidt number from spectrum. \href{https://arxiv.org/abs/2609.34255v2}{arXiv:2609.34255v2} (2026).
+
+\bibitem{ref8} M.-D. Choi. Completely positive linear maps on complex matrices. Linear Algebra and its Applications 10, 285--290 (1975). \href{https://doi.org/10.1016/0024-3795(75)90075-0}{doi:10.1016/0024-3795(75)90075-0}.
+\end{thebibliography}
+\end{document}
