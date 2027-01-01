@@ -29,7 +29,7 @@ in square dimensions $d\ge 11$\par}
 {\large Dylan Taylor}\\[2pt]
 Independent Researcher \quad
 \href{https://orcid.org/0009-0002-2407-2482}{ORCID 0009-0002-2407-2482}\\[2pt]
-{\small Preprint v1.0.0 \quad 31 December 2026 \quad \href{https://creativecommons.org/licenses/by/4.0/}{\textcopyright\ 2026 Dylan Taylor. CC BY 4.0}}
+{\small Preprint v1.0.1 \quad 1 January 2027 \quad \href{https://creativecommons.org/licenses/by/4.0/}{\textcopyright\ 2026 Dylan Taylor. CC BY 4.0}}
 \end{center}
 \begin{abstract}
 We prove that every state on $\mathbb C^d\otimes\mathbb C^d$ with positive partial transpose (PPT) has Schmidt number at most $d-1$ for every $d\ge11$. The main step is to average a family of weighted swap operators before counting positive eigenvalues. The average cancels the interactions between two spectral groups. A determinant estimate bounds the terms coupling the leading columns to the remaining columns. These estimates give an analytic contradiction for $d\ge64$ and a finite rational certificate for $11\le d\le63$. A Lean 4 formalization proves the state theorem directly from the two positivity assumptions. We also exhibit strict feasible points for the two final scalar inequalities for $6\le d\le10$.
@@ -434,11 +434,11 @@ The tangent bound uses $\sqrt{x}\le A_++(x-A_+^2)/(2A_+)$ for $A_+>0$. The coeff
 
 \subsection*{Verification of the finite range}
 
-\textbf{Tangent certificate.} The accompanying program \texttt{verify.mjs} checks the $1{,}020$ admissible pairs $(d,m)$ by integer arithmetic. It represents grid points by integers in units of $10^{-12}$ and starts each row at $[0,d(1-\lfloor10^{12}\sqrt h\rfloor/10^{12})]$. It tests the sign of $p$ exactly by clearing its positive denominator. For intervals surviving the cost test, it performs 27 bisections in $u$, rounding midpoints down on the grid. It then evaluates a lower bound for the left side of (7).
+\textbf{Tangent certificate.} The program \texttt{data/verify.mjs} checks the $1{,}020$ admissible pairs $(d,m)$ by integer arithmetic. It represents grid points by integers in units of $10^{-12}$ and starts each row at $[0,d(1-\lfloor10^{12}\sqrt h\rfloor/10^{12})]$. It tests the sign of $p$ exactly by clearing its positive denominator. For intervals surviving the cost test, it performs 27 bisections in $u$, rounding midpoints down on the grid. It then evaluates a lower bound for the left side of (7).
 
 Products and quotients of nonnegative quantities are rounded outward. For a grid value $x=n/10^{12}$ the two bounds on its square root are $\lfloor\sqrt{10^{12}n}\rfloor/10^{12}$ and that number plus $10^{-12}$. The lower bound for $D_0$ is used in denominators and in the decreasing function $(3+D_0)/(1+D_0)^2$. In (7) we use a single rational value of $A_+$ in both places. For $C_-$ the square root is rounded up and the difference is truncated at zero.
 
-A lower bound greater than $1/1000$ excludes the interval. Otherwise the program bisects in $L$ and tests both children. It stops with an error if depth 22 is insufficient. The run ended with 921 leaves excluded by cost and 830 by (7). The smallest accepted lower bound was $0.001121954569$, at $d=11$. This measures the slack of a particular subdivision.
+A lower bound greater than $1/1000$ excludes the interval. Otherwise the program bisects in $L$ and tests both children. It stops with an error if depth 22 is insufficient. The run ended with 921 leaves excluded by cost and 830 by (7). The smallest accepted lower bound was $0.001121954569$, at $d=11$. Appendix A gives the counts in Table 1, the minimizing interval and the replay commands.
 
 \textbf{Alternative check.} For each interval a separate rational calculation bounds $u$ using the smaller root of $p$, trisects in $L$, and retains $G$ in the square. Put $p_0=v_- S+u_+C_--\sqrt q\,F_0(b)$ and $H_0=2S+2u_+P_*(b)+u_+^2 B_*(b)$. When $p_0>q$, the expression
 
@@ -471,7 +471,7 @@ A clean replay with Lean and mathlib 4.37.1 compiled 92 supporting modules and t
 
 \subsection*{Data and code availability}
 
-The companion materials consist of the Lean source archive, replay instructions and verification log, together with an integer verifier, interval records, dimension summaries and control points. The \href{https://github.com/DTaylor2027/ppt-schmidt-number}{GitHub repository} includes the paper, proof and data. The three CSV tables are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}. A Harvard Dataverse deposit is planned.
+The repository is \href{https://github.com/DTaylor2027/ppt-schmidt-number}{https://github.com/DTaylor2027/ppt-schmidt-number}. Appendix A gives the proof archive, commit, \href{https://github.com/DTaylor2027/ppt-schmidt-number/blob/4c410df07a865f8d54622bf7188b93bb5802bd59/SHA256SUMS}{SHA256SUMS} and replay instructions for \href{https://github.com/DTaylor2027/ppt-schmidt-number/releases/tag/v1.0.0}{release v1.0.0}. The three CSV files and their dictionary are available under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}.
 
 \subsection*{AI assistance}
 
@@ -495,4 +495,71 @@ OpenAI Codex assisted with the mathematical investigation, proof development, im
 
 \bibitem{ref8} M.-D. Choi. Completely positive linear maps on complex matrices. Linear Algebra and its Applications 10, 285--290 (1975). \href{https://doi.org/10.1016/0024-3795(75)90075-0}{doi:10.1016/0024-3795(75)90075-0}.
 \end{thebibliography}
+\clearpage
+\section*{\color{inkblue}Appendix A. Reproducing Proposition 10}
+\begingroup
+\small
+\setlength{\parskip}{3pt}
+\textbf{Table 1. Integer certificate for all 53 dimensions}\par
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\hline
+Dimension & Pairs & Cost & Tangent (7) & Leaves & Min. lower bound \\ \hline
+11 & 6 & 5 & 122 & 127 & 0.001121954569 \\
+12--63 & 1,014 & 916 & 708 & 1,624 & 0.019189379902 \\
+11--63 & 1,020 & 921 & 830 & 1,751 & 0.001121954569 \\
+\hline
+\end{tabular*}
+
+For each dimension $d$, the sign imbalance $m$ runs from $d\bmod 2$ to $d$ in steps of two. The cost test and (7) exclude all 1,751 terminal intervals. The last column gives the smallest certified lower bound for the left side of (7) among tangent leaves in this subdivision.
+
+The unique minimum occurs at $d=11$, $m=1$, on line 100 of \texttt{data/intervals.csv} (header included). On $[0.628962980017,0.658913598113]$ the lower bound exceeds the 0.001 cutoff by 0.000121954569.
+
+\medskip\textbf{Replay from the pinned release.}
+\href{https://github.com/DTaylor2027/ppt-schmidt-number}{https://github.com/DTaylor2027/ppt-schmidt-number}\\
+\href{https://github.com/DTaylor2027/ppt-schmidt-number/releases/tag/v1.0.0}{Release v1.0.0} \quad \href{https://github.com/DTaylor2027/ppt-schmidt-number/tree/4c410df07a865f8d54622bf7188b93bb5802bd59}{\texttt{4c410df07a865f8d54622bf7188b93bb5802bd59}} \quad \href{https://github.com/DTaylor2027/ppt-schmidt-number/blob/4c410df07a865f8d54622bf7188b93bb5802bd59/SHA256SUMS}{SHA256SUMS}\par
+Use a fresh shell with Git, unzip, shasum, Node.js with BigInt and Python 3.10+ with assertions enabled.
+{\footnotesize
+\begin{verbatim}
+set -e
+git clone https://github.com/DTaylor2027/ppt-schmidt-number ppt-replay
+cd ppt-replay
+git checkout --detach 4c410df07a865f8d54622bf7188b93bb5802bd59
+shasum -a 256 -c SHA256SUMS
+unzip -q ppt-schmidt-number.zip
+cd ppt-schmidt-number
+shasum -a 256 -c SHA256SUMS
+for t in intervals dimensions controls; do
+  node data/verify.mjs "$t" > "$t.new"
+  cmp "$t.new" "data/$t.csv"
+done
+python3 -B checks/validate_archive.py
+python3 -B checks/crosscheck.py
+\end{verbatim}
+}
+Expect silent comparisons, 1,020 complete covers and a final PASS from the trisection check. The validator imports \texttt{checks/certificate.py} to recompute the bounds with rational arithmetic.
+
+The separate Lean proof checks 1,917 leaves. With Lean and mathlib 4.37.1, follow \texttt{PF7Lean/README.md}.
+{\footnotesize
+\begin{verbatim}
+cd PF7Lean && lake update && lake exe cache get && lake env sh replay.sh
+\end{verbatim}
+}
+\textbf{SHA-256 checksums for the verification files}\par The first four entries refer to the v1.0.0 repository, including its original PDF. The remaining paths are inside its proof archive. This revision uses the same scripts and data.
+{\fontsize{8.1}{9.6}\selectfont
+\begin{verbatim}
+SHA256SUMS                  0e827397e93b0efd5823b977206599689a879bdddafde5884396a6b215ff69e4
+manuscript.pdf              0e89c550fdadf8628cf5798f4c3ed545164bb04672c33cc37364c83ee09c79ec
+ppt-schmidt-number.zip      3a36e7b2b7d455e55f555f044b1f827f1822243af25554d5d98ad722d4b84ba5
+PPT-Replication-Data.zip    a1837eac8a4009c3bad91e062ed695856fe9401957ef19ba7658723d70d7ff27
+data/verify.mjs             d55897b113ab215df145659b20d24c62ce55083f4d796ca9a4e9422ad1b1524b
+checks/validate_archive.py  ae9d93e18130114a7b42db1be2fe9ed63aa2fa5a6655da8f45b5f3e57440f58e
+checks/certificate.py       d83a20915a22b6ea2dba28658d65039224b5a73916035a639acc77ba28a60cb2
+checks/crosscheck.py        295a771b0ffd1aea9fd19c1f7ad81ee7716708171fffe4e815c278136ddf02f0
+PF7Lean/replay.sh           b99c42d2910e17ec4afeec186aaf84ba1f24584569d2521a0d061bf304e91d78
+data/intervals.csv          280cda04026fd465246ec4d11b25843964ff6c00dcf146042d407252272de3a1
+data/dimensions.csv         9d647c9d17dcae5aa867cdda1c0eac1c678312f38f3c5edb560211f231113b8f
+\end{verbatim}
+}
+\endgroup
 \end{document}

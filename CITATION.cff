@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preprint and the version of the supporting materials used."
 title: "Nonmaximal Schmidt number of PPT states in square dimensions d ≥ 11"
 type: software
-version: "1.0.0"
+version: "1.0.1"
 authors:
   - family-names: Taylor
     given-names: Dylan
@@ -23,6 +23,7 @@ preferred-citation:
       given-names: Dylan
       affiliation: Independent Researcher
       orcid: "https://orcid.org/0009-0002-2407-2482"
-  year: 2026
+  year: 2027
+  version: "1.0.1"
   license: CC-BY-4.0
-  url: "https://github.com/DTaylor2027/ppt-schmidt-number/blob/v1.0.0/manuscript.pdf"
+  url: "https://github.com/DTaylor2027/ppt-schmidt-number"

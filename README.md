@@ -1,7 +1,7 @@
 # Nonmaximal Schmidt number of PPT states in square dimensions d ≥ 11
 
 **Dylan Taylor** · Independent Researcher · [ORCID 0009-0002-2407-2482](https://orcid.org/0009-0002-2407-2482)  
-Preprint v1.0.0 · 31 December 2026
+Preprint v1.0.1 · 1 January 2027
 
 [Read the paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [Offline MathML edition](manuscript.html) · [Formal proof and reproduction package](ppt-schmidt-number.zip) · [Replication data](PPT-Replication-Data.zip)
 
@@ -17,20 +17,28 @@ Read the [direct Lean theorem](Explicit.lean), [verification report](Verificatio
 
 Download and extract [ppt-schmidt-number.zip](ppt-schmidt-number.zip) to obtain every source file, dependency pin, checksum manifest, and replay script, including the supporting modules for `Explicit.lean`. The complete instructions are in `PF7Lean/README.md` inside the archive. The replay used Lean and mathlib 4.37.1. It includes a kernel-checked certificate with 1,917 leaves.
 
-## Reproducing the data
+## Reproducing Proposition 10
 
-Extract [PPT-Replication-Data.zip](PPT-Replication-Data.zip) and place [verify.mjs](verify.mjs) in the same folder. Run the following with Node.js and compare the new tables with the three original CSVs.
+This manuscript revision adds a one-page appendix and expands the source references in Sections 8 and 9. The theorem, proof, Lean files, scripts and tables are unchanged. Appendix A identifies the original [v1.0.0 release](https://github.com/DTaylor2027/ppt-schmidt-number/releases/tag/v1.0.0) at [`4c410df07a865f8d54622bf7188b93bb5802bd59`](https://github.com/DTaylor2027/ppt-schmidt-number/tree/4c410df07a865f8d54622bf7188b93bb5802bd59) and prints its [checksums](https://github.com/DTaylor2027/ppt-schmidt-number/blob/4c410df07a865f8d54622bf7188b93bb5802bd59/SHA256SUMS). The current [SHA256SUMS](SHA256SUMS) covers the files in this directory.
+
+For the 53 dimensions from 11 through 63, the integer verifier generates 1,020 pairs and 1,751 terminal intervals. The cost test excludes 921, and inequality (7) excludes 830. The smallest certified lower bound is 0.001121954569 at d = 11 and m = 1. See line 100 of `data/intervals.csv`, counting the header. The separate Lean proof uses 1,917 leaves.
+
+Run the following in a fresh working copy. Use Node.js with BigInt and Python 3.10 or newer with assertions enabled. On systems without shasum, substitute `sha256sum -c SHA256SUMS`.
 
 ```sh
-node verify.mjs intervals > new-intervals.csv
-node verify.mjs dimensions > new-dimensions.csv
-node verify.mjs controls > new-controls.csv
-cmp intervals.csv new-intervals.csv
-cmp dimensions.csv new-dimensions.csv
-cmp controls.csv new-controls.csv
+shasum -a 256 -c SHA256SUMS
+unzip -q ppt-schmidt-number.zip
+cd ppt-schmidt-number
+shasum -a 256 -c SHA256SUMS
+for t in intervals dimensions controls; do
+  node data/verify.mjs "$t" > "$t.new"
+  cmp "$t.new" "data/$t.csv"
+done
+python3 -B checks/validate_archive.py
+python3 -B checks/crosscheck.py
 ```
 
-This separate calculation checks 1,020 dimension and sign pairs and 1,751 terminal intervals, plus five small-dimension controls. The full proof package includes a [second validation](validation.txt) with rational arithmetic in `checks/validate_archive.py`. All three tables are documented in the dataset README. A Harvard Dataverse deposit is planned.
+Expect silent comparisons, 1,020 complete covers and a final PASS from the trisection check. The rational validator reads all three CSV files. It recomputes the tangent and quadratic checks on the stored intervals. The trisection check constructs its own partition.
 
 ## Rights and disclosure
 
