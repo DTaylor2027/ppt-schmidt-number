@@ -1,7 +1,7 @@
 # Nonmaximal Schmidt number of PPT states in square dimensions d ≥ 11
 
 **Dylan Taylor** · Independent Researcher · [ORCID 0009-0002-2407-2482](https://orcid.org/0009-0002-2407-2482)  
-Preprint v1.0.1 · 1 January 2027
+Preprint v1.0.2 · 1 January 2027
 
 [Read the paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [Offline MathML edition](manuscript.html) · [Formal proof and reproduction package](ppt-schmidt-number.zip) · [Replication data](PPT-Replication-Data.zip)
 
@@ -17,9 +17,15 @@ Read the [direct Lean theorem](Explicit.lean), [verification report](Verificatio
 
 Download and extract [ppt-schmidt-number.zip](ppt-schmidt-number.zip) to obtain every source file, dependency pin, checksum manifest, and replay script, including the supporting modules for `Explicit.lean`. The complete instructions are in `PF7Lean/README.md` inside the archive. The replay used Lean and mathlib 4.37.1. It includes a kernel-checked certificate with 1,917 leaves.
 
+## Changes in v1.0.2
+
+Section 2 writes out the Choi quadratic form and specifies the entrywise conjugation of the input components. Lemma 5 distinguishes the centered trace from the signed sum used in Proposition 8 and explains why their mean squares agree. Lemma 7 identifies the conjugated factor in the squared remainder. The theorem, its Lean proof, the numerical checks and the data are unchanged.
+
+The proof archive includes an optional `NotationChecks.lean` file. It checks the Choi quadratic form in coordinates, the centered trace identity and the exact square in Lemma 7. To run these checks after setting up the dependencies, enter the extracted archive's `PF7Lean` directory and run `lake env lean ../NotationChecks.lean`. The signed mean-square identity is `PF7.Phase.signed_G` in `PF7/Orthogonal.lean`. The full positive-map equivalence remains a paper proof.
+
 ## Reproducing Proposition 10
 
-This manuscript revision adds a one-page appendix and expands the source references in Sections 8 and 9. The theorem, proof, Lean files, scripts and tables are unchanged. Appendix A identifies the original [v1.0.0 release](https://github.com/DTaylor2027/ppt-schmidt-number/releases/tag/v1.0.0) at [`4c410df07a865f8d54622bf7188b93bb5802bd59`](https://github.com/DTaylor2027/ppt-schmidt-number/tree/4c410df07a865f8d54622bf7188b93bb5802bd59) and prints its [checksums](https://github.com/DTaylor2027/ppt-schmidt-number/blob/4c410df07a865f8d54622bf7188b93bb5802bd59/SHA256SUMS). The current [SHA256SUMS](SHA256SUMS) covers the files in this directory.
+Appendix A pins the original [v1.0.0 archive](https://github.com/DTaylor2027/ppt-schmidt-number/releases/tag/v1.0.0) to [commit `4c410df07a865f8d54622bf7188b93bb5802bd59`](https://github.com/DTaylor2027/ppt-schmidt-number/tree/4c410df07a865f8d54622bf7188b93bb5802bd59). Its printed [hashes](https://github.com/DTaylor2027/ppt-schmidt-number/blob/4c410df07a865f8d54622bf7188b93bb5802bd59/SHA256SUMS) identify that release and the files it contains. The manuscript and the ZIP that includes it change with each revision. Use the [v1.0.1 manifest](https://github.com/DTaylor2027/ppt-schmidt-number/blob/3352027654dc9ee95b1dab2822b143f8560e8e17/SHA256SUMS) for the preceding revision and [SHA256SUMS](SHA256SUMS) in this directory for v1.0.2.
 
 For the 53 dimensions from 11 through 63, the integer verifier generates 1,020 pairs and 1,751 terminal intervals. The cost test excludes 921, and inequality (7) excludes 830. The smallest certified lower bound is 0.001121954569 at d = 11 and m = 1. See line 100 of `data/intervals.csv`, counting the header. The separate Lean proof uses 1,917 leaves.
 

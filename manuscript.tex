@@ -29,7 +29,7 @@ in square dimensions $d\ge 11$\par}
 {\large Dylan Taylor}\\[2pt]
 Independent Researcher \quad
 \href{https://orcid.org/0009-0002-2407-2482}{ORCID 0009-0002-2407-2482}\\[2pt]
-{\small Preprint v1.0.1 \quad 1 January 2027 \quad \href{https://creativecommons.org/licenses/by/4.0/}{\textcopyright\ 2026 Dylan Taylor. CC BY 4.0}}
+{\small Preprint v1.0.2 \quad 1 January 2027 \quad \href{https://creativecommons.org/licenses/by/4.0/}{\textcopyright\ 2026 Dylan Taylor. CC BY 4.0}}
 \end{center}
 \begin{abstract}
 We prove that every state on $\mathbb C^d\otimes\mathbb C^d$ with positive partial transpose (PPT) has Schmidt number at most $d-1$ for every $d\ge11$. The main step is to average a family of weighted swap operators before counting positive eigenvalues. The average cancels the interactions between two spectral groups. A determinant estimate bounds the terms coupling the leading columns to the remaining columns. These estimates give an analytic contradiction for $d\ge64$ and a finite rational certificate for $11\le d\le63$. A Lean 4 formalization proves the state theorem directly from the two positivity assumptions. We also exhibit strict feasible points for the two final scalar inequalities for $6\le d\le10$.
@@ -57,7 +57,7 @@ Write $|X\rangle=\sum_{ij} X_{ij}|ij\rangle$, let $F$ interchange the two factor
 
 \textbf{Duality.} The convex hull of $|X\rangle\langle X|$ with $X$ singular and $\operatorname{tr} X^*X=1$ is compact by Carathéodory's theorem. Its cone is closed, since the trace controls the scale. Separation therefore produces a Hermitian witness nonnegative on singular vectors whenever a positive operator lies outside this cone.
 
-Under the Choi convention $J(\Phi)=\sum_{ij} E_{ij}\otimes\Phi(E_{ij})$, $k$-positivity means nonnegativity of $J(\Phi)$ on vectors of Schmidt rank at most $k$. Indeed, testing the amplified map on a pure input vector with components $u_a$ and an output test vector with components $v_a$ gives the quadratic form on $\sum_{a=1}^k\overline{u_a}\otimes v_a$. Such sums exhaust these vectors. The dual of the PPT cone is the sum of the positive cone and its partial transpose. This sum is closed since the two positive summands have bounded traces along a convergent sequence. A matrix $P+Q^\Gamma$ with $P,Q\succeq0$ corresponds to the sum of a completely positive map and the output transpose of another one, by the Choi criterion \cite{ref8}. This is the definition of a decomposable map. Taking the two closed dual cones proves the equivalence.
+Under the Choi convention $J(\Phi)=\sum_{ij} E_{ij}\otimes\Phi(E_{ij})$, $k$-positivity means nonnegativity of $J(\Phi)$ on vectors of Schmidt rank at most $k$. For input components $u_a$ and test components $v_a$, set $w=\sum_{a=1}^k\overline{u_a}\otimes v_a$, taking the entrywise complex conjugate of each input component. Expanding the Choi matrix gives $w^*J(\Phi)w=\sum_{a,b}v_a^*\Phi(u_a u_b^*)v_b$, the quadratic form obtained by testing the amplified map on the pure input. Such vectors $w$ exhaust the vectors of Schmidt rank at most $k$. The dual of the PPT cone is the sum of the positive cone and its partial transpose. This sum is closed since the two positive summands have bounded traces along a convergent sequence. A matrix $P+Q^\Gamma$ with $P,Q\succeq0$ corresponds to the sum of a completely positive map and the output transpose of another one, by the Choi criterion \cite{ref8}. This is the definition of a decomposable map. Taking the two closed dual cones proves the equivalence.
 
 \textbf{Lemma 2.} A counterexample gives a family $A_0=I,A_1,\ldots,A_p$ and positive costs $c_1,\ldots,c_p$ satisfying
 
@@ -192,8 +192,9 @@ Let $G_0$ be the minimum of $G_{12}$ and the quantity
 \textbf{Lemma 5.} We have $\sum_j\mathbb E|\delta_j|^2\le F_0$ and
 
 \[
-\mathbb E U=m_0,\qquad
-\mathbb E\left|\sum_j\sigma_j\delta_j\right|^2=G\le G_0.
+U-m_0=\sum_j\delta_j,\qquad \mathbb E U=m_0,\qquad
+G=\mathbb E\left|\sum_j\delta_j\right|^2
+=\mathbb E\left|\sum_j\sigma_j\delta_j\right|^2\le G_0.
 \]
 
 \textbf{Proof.} With $a_j=(1-\sigma_j\beta_j)/(1+\sigma_j\beta_j)$, the convergent series
@@ -202,7 +203,7 @@ Let $G_0$ be the minimum of $G_{12}$ and the quantity
 \delta_j=2\sigma_j\sum_{\nu\ge1}a_j^\nu \exp(2i\nu\sigma_j\theta)
 \]
 
-has no constant term. Opposite signs occupy orthogonal frequencies. Its mean square is $f_j=4|a_j|^2/(1-|a_j|^2)=|\beta_j-\sigma_j|^2/|x_j|$. At fixed $l=l_j$, this equals $(2-l+2b)/\sqrt{1-l+b}-2$ for $b=y_j^2\in[0,l/2]$. The derivative has the sign of $2-3l+2b$, so its maximum is at an endpoint. These two endpoints give the functions defining $F_0$ at $l$. Both are convex and vanish at zero. For their maximum $F_0(l)$, convexity gives $F_0(l_j)\le(l_j/L)F_0(L)$ for $L>0$. At $L=0$ every term vanishes. This proves the first bound.
+has no constant term, so $\mathbb E U=m_0$. The two sign groups occupy disjoint Fourier modes. Their cross term averages to zero, so changing the sign of one group preserves the mean square of the sum. The mean square of $\delta_j$ is $f_j=4|a_j|^2/(1-|a_j|^2)=|\beta_j-\sigma_j|^2/|x_j|$. At fixed $l=l_j$, this equals $(2-l+2b)/\sqrt{1-l+b}-2$ for $b=y_j^2\in[0,l/2]$. The derivative has the sign of $2-3l+2b$, so its maximum is at an endpoint. These two endpoints give the functions defining $F_0$ at $l$. Both are convex and vanish at zero. For their maximum $F_0(l)$, convexity gives $F_0(l_j)\le(l_j/L)F_0(L)$ for $L>0$. At $L=0$ every term vanishes. This proves the first bound.
 
 Cauchy--Schwarz within each sign gives $G\le kF_0$. Alternatively $f_j\le l_j/|x_j|$. For a nonempty group of size $k'$ the square of $\sum\sqrt{f_j}$ is at most its total $l_j$ times $k'-1+1/D_0$, by convexity of $(1-l)^{-1/2}-1$. Add the two bounds for the orthogonal groups. Finally $F_0(l)\le 7l/10$ for $0\le l\le7/10$, by the endpoint and convexity. If all $l_j$ are this small, apply Cauchy--Schwarz in each sign group to obtain the first alternative in (4). Otherwise separate the unique large entry, with norm at most $\sqrt{F_0}$. The remaining sum has squared norm at most $7k(L-7/10)/10$ by orthogonality between signs. The triangle inequality gives the other alternative.
 
@@ -347,7 +348,7 @@ To see the weights, put $H=f_w/f$, $N=f_{zw}/f$ and $R=U-\ell$. For $\tau=\lambd
 A\tau|RH-N|^2\le(A+\tau|R|^2)(\tau|N|^2+A|H|^2).
 \]
 
-The difference is $|\tau\overline R N+A H|^2$. Indeed, dividing the joint estimate by $D^2$ bounds $\tau|N|^2+A|H|^2$ by $(Ad/\tau)(e^\lambda/D^2-1)$.
+The right side minus the left side is $|\tau\overline{R}N+A H|^2$, where the bar denotes complex conjugation of $R$. Dividing the joint estimate by $D^2$ bounds $\tau|N|^2+A|H|^2$ by $(Ad/\tau)(e^\lambda/D^2-1)$.
 
 Average the mixed bound, drop the nonpositive term involving $-|U-\ell|^2$, and apply Lemma 6 and the denominator bounds. This yields $P_*$. For the second estimate in (5), the $w^2$ coefficient in $f(0,w)f(0,-w)$ equals $-f(0,0)^2\operatorname{tr}(TCTC)$.
 
@@ -372,7 +373,7 @@ Then
 
 \textbf{Proof.} On the left of (3) the two principal columns give $v(d^2+|U|^2)+u|\operatorname{tr} T|^2$ before averaging, by the unitary rotation in Section 4. Now $\operatorname{tr}T=is d+cU$. Put $\Delta=U-m_0$. The average of $|is d+c m_0|^2$ is $S/2$. In the cross term with $c\Delta$ the factor $-ics d+c^2m_0$ can be centered by subtracting $m_0/2$ as $\mathbb E\Delta=0$. Its centered mean square is $S/8$. Thus $\mathbb E|\operatorname{tr}T|^2\ge C_0$ by Cauchy--Schwarz. This proves the required lower bound.
 
-For the upper bound after rotation, remove $\sum_j\delta_j^2$ from the entry $V$. Its expected absolute value is at most $F_0$. The remaining entry is $d+2\sum_j\sigma_j\delta_j$, of mean square $d^2+4G$. Together the four leading entries have mean squared norm $2S+6G$ after the removal. The two off-diagonal rectangles contribute at most $2W+2uP_*$ by (5), applied separately to each normalized column. The symmetric tail matrix with entries $\operatorname{tr}(TA_iTA_j)/\sqrt{c_i c_j}$ has quadratic form bounded by $\sqrt{B_*}$ on the complex unit sphere. Polarization as in Lemma 3 bounds every entry by $\sqrt{B_*}$. Restoring weights bounds its squared Frobenius norm by $u^2 B_*$. Use the triangle inequality for the removed term and Cauchy--Schwarz for the mean of the remaining norm. Substitution into (3) proves (6).
+For the upper bound after rotation, remove $\sum_j\delta_j^2$ from the entry $V$. Its expected absolute value is at most $F_0$. By Lemma 5, the remaining entry $d+2\sum_j\sigma_j\delta_j$ has mean square $d^2+4G$. Together the four leading entries have mean squared norm $2S+6G$ after the removal. The two off-diagonal rectangles contribute at most $2W+2uP_*$ by (5), applied separately to each normalized column. The symmetric tail matrix with entries $\operatorname{tr}(TA_iTA_j)/\sqrt{c_i c_j}$ has quadratic form bounded by $\sqrt{B_*}$ on the complex unit sphere. Polarization as in Lemma 3 bounds every entry by $\sqrt{B_*}$. Restoring weights bounds its squared Frobenius norm by $u^2 B_*$. Use the triangle inequality for the removed term and Cauchy--Schwarz for the mean of the remaining norm. Substitution into (3) proves (6).
 
 \section*{\color{inkblue}7. The analytic range}
 
@@ -471,7 +472,7 @@ A clean replay with Lean and mathlib 4.37.1 compiled 92 supporting modules and t
 
 \subsection*{Data and code availability}
 
-The repository is \href{https://github.com/DTaylor2027/ppt-schmidt-number}{https://github.com/DTaylor2027/ppt-schmidt-number}. Appendix A gives the proof archive, commit, \href{https://github.com/DTaylor2027/ppt-schmidt-number/blob/4c410df07a865f8d54622bf7188b93bb5802bd59/SHA256SUMS}{SHA256SUMS} and replay instructions for \href{https://github.com/DTaylor2027/ppt-schmidt-number/releases/tag/v1.0.0}{release v1.0.0}. The three CSV files and their dictionary are available under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}.
+The repository is \href{https://github.com/DTaylor2027/ppt-schmidt-number}{https://github.com/DTaylor2027/ppt-schmidt-number}. Appendix A gives the proof archive, commit, \href{https://github.com/DTaylor2027/ppt-schmidt-number/blob/4c410df07a865f8d54622bf7188b93bb5802bd59/SHA256SUMS}{SHA256SUMS} and replay instructions for \href{https://github.com/DTaylor2027/ppt-schmidt-number/releases/tag/v1.0.0}{release v1.0.0}. The \href{https://github.com/DTaylor2027/ppt-schmidt-number/blob/3352027654dc9ee95b1dab2822b143f8560e8e17/SHA256SUMS}{v1.0.1 manifest} identifies the preceding manuscript. For this v1.0.2 PDF use the \texttt{SHA256SUMS} file distributed with it. The three CSV files and their dictionary are available under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}.
 
 \subsection*{AI assistance}
 
@@ -545,7 +546,7 @@ The separate Lean proof checks 1,917 leaves. With Lean and mathlib 4.37.1, follo
 cd PF7Lean && lake update && lake exe cache get && lake env sh replay.sh
 \end{verbatim}
 }
-\textbf{SHA-256 checksums for the verification files}\par The first four entries refer to the v1.0.0 repository, including its original PDF. The remaining paths are inside its proof archive. This revision uses the same scripts and data.
+\textbf{SHA-256 checksums for the v1.0.0 replay}\par The hashes below identify the original v1.0.0 files and archive contents. The v1.0.1 and v1.0.2 PDFs reuse the same proof code and data. Check each PDF against SHA256SUMS in its own release.
 {\fontsize{8.1}{9.6}\selectfont
 \begin{verbatim}
 SHA256SUMS                  0e827397e93b0efd5823b977206599689a879bdddafde5884396a6b215ff69e4
